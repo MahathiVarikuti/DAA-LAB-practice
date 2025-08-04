@@ -1,0 +1,38 @@
+Lab 3_2
+
+#include <stdio.h>
+#include <string.h>
+
+void bruteForceStringMatch(char text[], char pattern[], int *comparisons) {
+    int n = strlen(text);
+    int m = strlen(pattern);
+    int i, j;
+    *comparisons = 0;
+
+    for (i = 0; i <= n - m; i++) {
+        for (j = 0; j < m; j++) {
+            (*comparisons)++;
+            if (text[i + j] != pattern[j]) {
+                break;
+            }
+        }
+        if (j == m) {
+            printf("Pattern found at index %d\n", i);
+        }
+    }
+}
+
+int main() {
+    char text[100], pattern[100];
+    int comparisons;
+
+    printf("Enter the text: ");
+    gets(text);
+    printf("Enter the pattern: ");
+    gets(pattern);
+
+    bruteForceStringMatch(text, pattern, &comparisons);
+    printf("Number of comparisons: %d\n", comparisons);
+
+    return 0;
+}
